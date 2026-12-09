@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · Vanguard</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/theme.js"></script><script src="/assets/i18n.js"></script></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/icons.css"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/theme.js"></script><script src="/assets/i18n.js"></script></head>
 <body>
 <div class="auth">
   <div class="art"><div class="logo"><i>V</i>Vanguard English Academy</div>
@@ -14,6 +14,8 @@
       <button class="btn" style="width:100%;justify-content:center">Sign in</button>
       <p class="sub mt" id="err" style="color:var(--bad)"></p>
     </form>
+    <div class="demo mt"><div class="flex between"><b><i class="ti ti-sparkles"></i> Demo accounts</b><span class="sub">Password: demo123</span></div>
+      <div class="demo-list"><button type="button" data-r="student"><i class="ti ti-school"></i><span>Student</span></button><button type="button" data-r="teacher"><i class="ti ti-calendar-event"></i><span>Teacher</span></button><button type="button" data-r="admin"><i class="ti ti-layout-dashboard"></i><span>Admin</span></button></div></div>
     <p class="sub mt" style="font-size:12px">Parent accounts are not available yet.</p>
   </div></div>
 </div>
@@ -33,5 +35,15 @@ $('#f').onsubmit = async e => {
   if (u.error) return ($('#err').textContent = t(u.error));
   location.href = '/' + role;
 };
+
+// Demo accounts: one click fills the form for that portal and signs in
+$$('.demo-list button').forEach(b => {
+  b.classList.toggle('on', b.dataset.r === role);
+  b.onclick = () => {
+    if (b.dataset.r !== role) { location.href = '?role=' + b.dataset.r + '&demo=1'; return; }
+    $('[name=email]').value = role + '@demo.com'; $('[name=password]').value = 'demo123'; $('#f').requestSubmit();
+  };
+});
+if (new URLSearchParams(location.search).get('demo')) { $('[name=email]').value = role + '@demo.com'; $('[name=password]').value = 'demo123'; $('#f').requestSubmit(); }
 </script>
 </body></html>
