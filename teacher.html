@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teacher Calendar · Vanguard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/theme.js"></script><script src="/assets/i18n.js"></script></head>
+<body class="pro"><div class="app">
+<aside class="side">
+  <div class="logo"><i>V</i>Vanguard Teach</div>
+  <nav class="nav">
+    <a href="#calendar"><i class="ti ti-calendar"></i> Live Calendar</a>
+    <a href="#upcoming"><i class="ti ti-clock-hour-4"></i> Upcoming</a>
+    <small>Assigned course</small>
+    <a href="#course"><i class="ti ti-book"></i> Track A (A1–A2)</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="top"><button class="ham"><i class="ti ti-menu-2"></i></button><div class="sp"></div><select class="lang" aria-label="Language" onchange="setLang(this.value)"><option value="en" data-short="EN">English</option><option value="es" data-short="ES">Español</option><option value="ar" data-short="AR">العربية</option></select><div class="avatar" data-init>T</div></div>
+  <div class="flex between mb"><div><h1 id="vt">Live lesson calendar</h1><p class="sub">Hi <span data-name></span> — schedule classes for <b>Track A</b>.</p></div>
+    <button class="btn" onclick="openModal('newEv')"><i class="ti ti-plus"></i> Schedule lesson</button></div>
+  <div class="note mb" data-v="calendar"><i class="ti ti-info-circle"></i> Lessons run on external meeting links (Zoom, Google Meet, Teams). You can schedule only for your assigned course.</div>
+
+  <div class="grid g2">
+    <div class="card" data-v="calendar"><div class="flex between mb"><h2 style="margin:0">This week</h2><span class="chip">Dec 14 – 18, 2026</span></div>
+      <div class="tw"><div class="cal" id="cal"></div></div></div>
+    <div class="card" id="upcoming" data-v="calendar upcoming"><h2>Upcoming</h2><div id="up"></div></div>
+  </div>
+  <div class="card" data-v="course"><h2>Track A · A1–A2</h2>
+    <div class="row"><div class="ic"><i class="ti ti-users"></i></div><div class="f"><b>Enrolled students</b><div class="sub">Beginner to elementary learners</div></div><span class="tag">Track A</span></div>
+    <div class="row"><div class="ic"><i class="ti ti-layout-list"></i></div><div class="f"><b>8 modules · 29 lessons</b><div class="sub">Greetings, routines, food & shopping, travel and more</div></div></div>
+    <div class="row"><div class="ic"><i class="ti ti-shield-check"></i></div><div class="f"><b>Your permissions</b><div class="sub">Schedule live lessons for this course using an external meeting link. Course content and students are managed by administrators.</div></div></div>
+    <div class="mt"><a class="btn" href="#calendar"><i class="ti ti-calendar-plus"></i> Go to calendar</a></div>
+  </div>
+</main></div>
+
+<div class="modal" id="newEv"><div class="card"><div class="flex between"><h2>Schedule live lesson</h2><button onclick="closeModal(this)"><i class="ti ti-x"></i></button></div>
+  <form onsubmit="save(event)">
+    <div class="field"><label>Course</label><select name="track"><option value="A">Track A (A1–A2)</option><option value="B" disabled>Track B (not assigned)</option></select></div>
+    <div class="field"><label>Lesson title</label><input name="title" required placeholder="e.g. Speaking Club"></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+      <div class="field"><label>Day</label><select name="day"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option></select></div>
+      <div class="field"><label>Time</label><select name="hour"><option value="9">9:00 AM</option><option value="10">10:00 AM</option><option value="11">11:00 AM</option><option value="13">1:00 PM</option><option value="14">2:00 PM</option><option value="15">3:00 PM</option><option value="16">4:00 PM</option></select></div>
+    </div>
+    <div class="field"><label>Meeting link</label><input name="link" type="url" required placeholder="https://zoom.us/j/…"></div>
+    <p class="sub" id="err" style="color:var(--bad)"></p>
+    <button class="btn">Save lesson</button></form></div></div>
+<div class="toast"></div>
+<script src="/assets/app.js"></script>
+<script>
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], hours = [9, 10, 11, 13, 14, 15, 16];
+let evs = [];
+function draw() {
+  let h = '<div class="h"></div>' + days.map(d => `<div class="h">${d}</div>`).join('');
+  hours.forEach(hr => { h += `<div class="t">${hr}:00</div>` + days.map((_, d) => `<div>${evs.filter(e => e.day === d && e.hour === hr).map(e => `<a class="ev ${e.id % 2 ? 'teal' : ''}" style="display:block" target="_blank" rel="noopener" href="${esc(e.link)}">${esc(e.title)}</a>`).join('')}</div>`).join(''); });
+  $('#cal').innerHTML = h;
+  $('#up').innerHTML = evs.length ? evs.map(e => `<div class="row"><div class="ic"><i class="ti ti-video"></i></div><div class="f"><b>${esc(e.title)}</b><div class="sub">${days[e.day]} · ${e.hour}:00</div></div><a class="btn sm g" target="_blank" rel="noopener" href="${esc(e.link)}">Open</a></div>`).join('') : '<p class="sub">Nothing scheduled yet.</p>';
+}
+async function load() { const l = await api('sessions'); if (l.error) return toast(l.error); evs = l; draw(); }
+async function save(e) {
+  e.preventDefault(); $('#err').textContent = '';
+  const r = await api('sessions', Object.fromEntries(new FormData(e.target)));
+  if (r.error) return ($('#err').textContent = r.error);
+  closeModal(e.target); e.target.reset(); toast('Lesson scheduled'); load();
+}
+guard('teacher').then(u => u && load());
+initViews({ calendar: 'Live lesson calendar', upcoming: 'Upcoming lessons', course: 'Track A (A1–A2)' }, 'calendar');
+</script>
+</body></html>

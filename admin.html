@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · Vanguard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/theme.js"></script><script src="/assets/i18n.js"></script></head>
+<body class="pro"><div class="app">
+<aside class="side">
+  <div class="logo"><i>V</i>Vanguard Admin</div>
+  <nav class="nav">
+    <a href="#overview"><i class="ti ti-chart-bar"></i> Overview</a>
+    <a href="#courses"><i class="ti ti-books"></i> Courses</a>
+    <a href="#students"><i class="ti ti-school"></i> Students</a>
+    <a href="#teachers"><i class="ti ti-chalkboard"></i> Teachers</a>
+    <small>System</small>
+    <a href="#" onclick="toast('Reports export coming soon');return false"><i class="ti ti-chart-line"></i> Reports</a>
+    <a href="#" onclick="toast('Institutional features in development');return false"><i class="ti ti-building"></i> Institutions <span class="tag mute" style="margin-left:auto">Soon</span></a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="top"><button class="ham"><i class="ti ti-menu-2"></i></button><label class="search"><i class="ti ti-search"></i><input type="search" placeholder="Search students…" aria-label="Search students" oninput="if(location.hash!=='#students')location.hash='students';$('#students input').value=this.value;filter(this.value)"></label><div class="sp"></div><div class="avatar" data-init>A</div></div>
+  <div class="flex between mb"><div><h1 id="vt">Overview</h1><p class="sub">Vanguard English Academy administration</p></div><button class="btn" onclick="openModal('addStudent')"><i class="ti ti-plus"></i> Add student</button></div>
+
+  <div class="grid g4 mb" data-v="overview">
+    <div class="card stat"><div class="ic"><i class="ti ti-school"></i></div><div><b id="sActive">–</b><span class="sub">Active students</span></div></div>
+    <div class="card stat"><div class="ic"><i class="ti ti-books"></i></div><div><b>6</b><span class="sub">Tracks (A1–C2)</span></div></div>
+    <div class="card stat"><div class="ic"><i class="ti ti-video"></i></div><div><b id="sLive">–</b><span class="sub">Live classes scheduled</span></div></div>
+    <div class="card stat"><div class="ic"><i class="ti ti-circle-check"></i></div><div><b id="sAvg">–</b><span class="sub">Avg. progress</span></div></div>
+  </div>
+
+  <div class="grid g2 mb">
+    <div class="card" id="courses" data-v="overview courses"><div class="flex between"><h2>Courses</h2><button class="btn sm g" onclick="toast('Course builder opened')"><i class="ti ti-plus"></i> New course</button></div>
+      <div class="tw"><table><tr><th>Course</th><th>Level</th><th>Modules</th><th>Students</th><th>Status</th></tr>
+        <tr><td><b>Track A</b></td><td>A1–A2</td><td>8</td><td>512</td><td><span class="tag ok">Published</span></td></tr>
+        <tr><td><b>Track B</b></td><td>B1–B2</td><td>10</td><td>436</td><td><span class="tag ok">Published</span></td></tr>
+        <tr><td><b>Track C</b></td><td>C1–C2</td><td>9</td><td>300</td><td><span class="tag warn">Draft</span></td></tr>
+      </table></div></div>
+    <div class="card" data-v="overview courses"><h2>Enrolment by track</h2>
+      <div class="mb">Track A<div class="bar"><i id="trA" style="width:0"></i></div></div>
+      <div class="mb">Track B<div class="bar"><i id="trB" style="width:0"></i></div></div>
+      <div>Track C<div class="bar"><i id="trC" style="width:0"></i></div></div></div>
+  </div>
+
+  <div class="card mb" id="students" data-v="overview students"><div class="flex between"><h2>Students</h2><input class="lang" placeholder="Filter…" oninput="filter(this.value)"></div>
+    <div class="tw"><table id="st" class="stack"><tr><th>Name</th><th>Track</th><th>Progress</th><th>Last active</th><th>Status</th><th></th></tr></table></div></div>
+
+  <div class="card" id="teachers" data-v="overview teachers"><h2>Teachers</h2>
+    <div class="row"><div class="avatar">D</div><div class="f"><b>Mr. Daniel</b><div class="sub">Assigned: Track A · Scheduling only</div></div><span class="tag">Track A</span></div>
+    <div class="row"><div class="avatar">L</div><div class="f"><b>Ms. Laura</b><div class="sub">Assigned: Track B · Scheduling only</div></div><span class="tag">Track B</span></div>
+    <p class="sub mt" style="font-size:12px">Teacher permissions are currently limited to scheduling live lessons for assigned courses.</p>
+  </div>
+</main></div>
+
+<div class="modal" id="addStudent"><div class="card"><div class="flex between"><h2>Add student</h2><button onclick="closeModal(this)"><i class="ti ti-x"></i></button></div>
+  <form onsubmit="add(event)"><div class="field"><label>Full name</label><input name="n" required></div>
+  <div class="field"><label>Email</label><input type="email" name="e" required></div>
+  <div class="field"><label>Track</label><select name="t"><option value="A">Track A</option><option value="B">Track B</option><option value="C">Track C</option></select></div>
+  <p class="sub" id="addErr" style="color:var(--bad)"></p><button class="btn">Enrol student</button></form></div></div>
+<div class="modal" id="viewSt"><div class="card"><div class="flex between"><h2>Student details</h2><button onclick="closeModal(this)" aria-label="Close"><i class="ti ti-x"></i></button></div><div id="stBody"></div></div></div>
+<div class="toast"></div>
+<script src="/assets/app.js"></script>
+<script>
+let students = [];
+const ago = d => { if (!d) return 'Never'; const n = Math.floor((Date.now() - new Date(d)) / 864e5); return n < 1 ? 'Today' : n === 1 ? 'Yesterday' : n < 14 ? n + ' days ago' : Math.floor(n / 7) + ' weeks ago'; };
+function render(list = students) {
+  $('#st').innerHTML = $('#st').rows[0].outerHTML + (list.length ? list.map(s => `<tr><td><b>${esc(s.name)}</b><div class="sub">${esc(s.email)}</div></td><td>Track ${esc(s.track)}</td><td style="min-width:120px"><div class="bar"><i style="width:${s.progress}%"></i></div><span class="sub">${s.progress}%</span></td><td>${ago(s.last_active)}</td><td><span class="tag ${s.status === 'Active' ? 'ok' : 'bad'}">${s.status}</span></td><td><button class="btn sm g" onclick="viewStudent(${s.id})">View</button></td></tr>`).join('') : '<tr><td colspan="6" class="sub">No students found.</td></tr>');
+}
+function filter(q) { render(students.filter(s => [s.name, s.email, s.track].join(' ').toLowerCase().includes(q.toLowerCase()))); }
+async function load() {
+  const [list, st] = await Promise.all([api('students'), api('stats')]);
+  if (list.error) return toast(list.error);
+  students = list; render();
+  if (!st.error) {
+    $('#sActive').textContent = st.active_students.toLocaleString();
+    $('#sLive').textContent = st.live_this_week;
+    $('#sAvg').textContent = st.avg_progress + '%';
+    const t = st.total_students || 1;
+    ['A', 'B', 'C'].forEach(k => ($('#tr' + k).style.width = Math.round(100 * st.tracks[k] / t) + '%'));
+  }
+}
+async function add(e) {
+  e.preventDefault(); const f = e.target;
+  const r = await api('students', { name: f.n.value, email: f.e.value, track: f.t.value });
+  if (r.error) return ($('#addErr').textContent = r.error);
+  closeModal(f); f.reset(); $('#addErr').textContent = '';
+  toast('Student enrolled. Temporary password: ' + r.tempPassword);
+  load();
+}
+guard('admin').then(u => u && load());
+initViews({ overview: 'Overview', courses: 'Courses', students: 'Students', teachers: 'Teachers' }, 'overview');
+function viewStudent(id) {
+  const s = students.find(x => x.id === id); if (!s) return;
+  $('#stBody').innerHTML = `<div class="flex mb"><div class="avatar" style="width:48px;height:48px;font-size:18px">${esc(s.name[0])}</div><div><b style="font-size:16px">${esc(s.name)}</b><div class="sub">${esc(s.email)}</div></div></div>
+    <div class="row"><div class="f sub">Track</div><b>Track ${esc(s.track)}</b></div>
+    <div class="row"><div class="f sub">Progress</div><b>${s.progress}%</b></div>
+    <div class="bar mb"><i style="width:${s.progress}%"></i></div>
+    <div class="row"><div class="f sub">Last active</div><b>${ago(s.last_active)}</b></div>
+    <div class="row"><div class="f sub">Status</div><span class="tag ${s.status === 'Active' ? 'ok' : 'bad'}">${s.status}</span></div>`;
+  openModal('viewSt');
+}
+</script>
+</body></html>

@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vanguard English Academy</title>
+<meta name="description" content="Learn English with structured A1–C2 tracks, live classes with real teachers and progress you can see.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/theme.js"></script><script src="/assets/i18n.js"></script>
+<style>
+body{background:#fff}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}
+/* Nav */
+.lnav{position:sticky;top:0;z-index:40;transition:background .25s,box-shadow .25s,backdrop-filter .25s}
+.lnav.scrolled{background:rgba(255,255,255,.8);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.lnav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.lnav .links{display:flex;gap:26px;margin-left:16px;color:var(--ink2);font-weight:500}
+.lnav .links a{position:relative}
+.lnav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--brand);transform:scaleX(0);transition:transform .25s;transform-origin:left}
+.lnav .links a:hover::after{transform:scaleX(1)}
+/* Hero */
+.hero2{position:relative;overflow:hidden;padding:40px 0 80px;background:radial-gradient(1000px 500px at 85% -10%,#d1fae5 0%,transparent 60%),radial-gradient(700px 400px at -10% 10%,#ecfdf5 0%,transparent 60%)}
+.hero2::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(600px 400px at 30% 30%,#000,transparent);opacity:.55;pointer-events:none}
+.hero2 .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;font-weight:500;color:var(--ink2);box-shadow:var(--sh)}
+.pill b{background:var(--soft);color:var(--brand-d);border-radius:999px;padding:2px 8px;font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand);position:relative}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--brand);animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
+.hero2 h1{font-size:58px;line-height:1.14;letter-spacing:-.04em;margin:22px 0 0}
+.hl{position:relative;color:var(--brand);white-space:nowrap}
+.hl svg{position:absolute;left:0;bottom:-.02em;width:100%;height:.16em;overflow:visible}
+.hl path{stroke:var(--brand);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:draw 1.2s .9s ease forwards;opacity:.45}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero2 p.lead{font-size:18px;color:var(--ink2);margin:22px 0 30px;max-width:500px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn.lg{padding:14px 22px;font-size:15px;border-radius:12px}
+.btn .ti-arrow-right{transition:transform .2s}
+.btn:hover .ti-arrow-right{transform:translateX(3px)}
+.proof{display:flex;align-items:center;gap:14px;margin-top:32px;color:var(--mute);font-size:13px}
+.faces{display:flex}
+.faces img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover;margin-left:-10px}
+.faces img:first-child{margin-left:0}
+.stars{color:#f59e0b;font-size:14px;letter-spacing:1px}
+/* Visual */
+.visual{position:relative}
+.visual .photo{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:24px;box-shadow:0 30px 60px -20px rgba(15,23,42,.3)}
+.float{position:absolute;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px -12px rgba(15,23,42,.25);display:flex;gap:12px;align-items:center;font-size:13px;animation:bob 6s ease-in-out infinite}
+.float .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--brand)}
+.float b{display:block;font-size:14px}
+.f1{left:-36px;top:12%;}
+.f2{right:-24px;top:44%;animation-delay:-2s}
+.f3{left:8%;bottom:-26px;width:250px;display:block;animation-delay:-4s}
+.f3 .bar{margin-top:8px}.f3 .bar i{width:0;transition:width 1.6s 1.2s cubic-bezier(.2,.8,.2,1)}
+.loaded .f3 .bar i{width:62%}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.live{display:inline-flex;align-items:center;gap:6px;color:#dc2626;font-weight:600;font-size:12px}
+.live .dot,.live .dot::after{background:#ef4444}
+/* Levels marquee */
+.levels{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;background:#fcfdfc}
+.track{display:flex;gap:48px;width:max-content;animation:scroll 30s linear infinite}
+.levels:hover .track{animation-play-state:paused}
+.track span{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:600;white-space:nowrap}
+.track span b{background:var(--soft);color:var(--brand-d);border-radius:8px;padding:3px 9px;font-size:13px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+/* Sections */
+section.sec{padding:96px 0}
+.eyebrow{color:var(--brand);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.sec h2.t{font-size:38px;letter-spacing:-.03em;line-height:1.15;margin:10px 0 14px}
+.sec .intro{color:var(--mute);font-size:17px;max-width:560px}
+.center{text-align:center}.center .intro{margin:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:-1px}
+.stats div{padding:28px 8px;text-align:center}
+.stats b{font-size:40px;font-weight:800;letter-spacing:-.04em;display:block;background:linear-gradient(180deg,var(--ink),#475569);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.feat{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 20px 40px -18px rgba(15,23,42,.18);border-color:#a7f3d0}
+.feat .ic{width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin-bottom:18px;transition:transform .3s}
+.feat:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.feat .ic .ti{font-size:22px}
+.feat h3{font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.feat p{color:var(--mute)}
+.portals2{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.portal{position:relative;border-radius:20px;padding:28px;border:1px solid var(--line);background:#fff;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.portal::before{content:"";position:absolute;inset:-1px;background:radial-gradient(400px 200px at var(--x,50%) var(--y,0%),rgba(16,185,129,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.portal:hover{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(15,23,42,.2)}
+.portal:hover::before{opacity:1}
+.portal>*{position:relative}
+.portal .ic{width:50px;height:50px;border-radius:14px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin-bottom:18px}
+.portal .ic .ti{font-size:24px}
+.portal h3{font-size:19px;margin-bottom:6px}
+.portal ul{list-style:none;padding:0;margin:16px 0 22px;color:var(--ink2);display:grid;gap:8px}
+.portal li{display:flex;gap:8px;align-items:center}
+.portal li .ti{color:var(--brand);font-size:16px}
+.ctaband{margin:0 auto 96px;border-radius:28px;padding:56px;background:radial-gradient(600px 300px at 90% 0%,rgba(16,185,129,.35),transparent 60%),#0b1220;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+.ctaband h2{font-size:34px;letter-spacing:-.03em;margin:0 0 8px}
+.ctaband p{color:#94a3b8;font-size:16px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* Reveal animations */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.hero2 .rv{transition-duration:1s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hl path{stroke-dashoffset:0}.f3 .bar i{width:62%}}
+@media(max-width:960px){.hero2 .wrap{grid-template-columns:1fr}.hero2 h1{font-size:42px}.lnav .links{display:none}.feats,.stats{grid-template-columns:repeat(2,1fr)}.portals2{grid-template-columns:1fr}.f1{left:-8px}.f2{right:-8px}.ctaband{padding:36px}}
+@media(max-width:520px){.hero2 h1{font-size:36px}.lnav .hide-sm{display:none}.feats{grid-template-columns:1fr}.sec h2.t{font-size:30px}.float.f2{display:none}}
+</style></head>
+<body>
+<header class="lnav"><div class="wrap">
+  <a class="logo" style="padding:0" href="/"><i>V</i>Vanguard<span class="hide-sm">&nbsp;English Academy</span></a>
+  <nav class="links"><a href="#features">Features</a><a href="#levels">Levels</a><a href="#portals">Portals</a></nav>
+  <div class="sp" style="flex:1"></div>
+  <select class="lang" aria-label="Language" onchange="setLang(this.value)"><option value="en" data-short="EN">English</option><option value="es" data-short="ES">Español</option><option value="ar" data-short="AR">العربية</option></select>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="Switch to dark mode"><i class="ti ti-moon"></i></button>
+  <a class="btn o" href="/login?role=student">Sign in</a>
+  <a class="btn amber hide-sm" href="/login?role=student">Start learning</a>
+</div></header>
+
+<section class="hero2"><div class="wrap">
+  <div>
+    <span class="pill rv"><span class="dot"></span><b>New</b> Live speaking clubs every week</span>
+    <h1 class="rv" style="--d:.1s">Speak English with <span class="hl">confidence<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M2 10 C 80 2, 200 2, 298 8"/></svg></span>, one lesson at a time.</h1>
+    <p class="lead rv" style="--d:.2s">Structured tracks from A1 to C2, live classes with real teachers, and progress you can actually see.</p>
+    <div class="cta rv" style="--d:.3s"><a class="btn amber lg" href="/login?role=student">Start learning <i class="ti ti-arrow-right"></i></a><a class="btn o lg" href="#features"><i class="ti ti-player-play"></i> See how it works</a></div>
+    <div class="proof rv" style="--d:.4s">
+      <div class="faces"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=60" alt=""><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=60" alt=""><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=60" alt=""><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&q=60" alt=""></div>
+      <div><span class="stars">★★★★★</span><br><b style="color:var(--ink)">1,200+</b> active learners</div>
+    </div>
+  </div>
+  <div class="visual rv" style="--d:.25s">
+    <img class="photo" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1000&q=75" alt="Students studying together">
+    <div class="float f1"><div class="ic"><i class="ti ti-trophy"></i></div><div><b>Lesson complete</b><span class="sub">+10 XP · 5-day streak</span></div></div>
+    <div class="float f2"><div class="ic"><i class="ti ti-video"></i></div><div><span class="live"><span class="dot"></span>Live in 10 min</span><b>Speaking Club</b></div></div>
+    <div class="float f3"><div class="flex between"><b>Track A · A1–A2</b><span class="sub">62%</span></div><div class="bar"><i></i></div></div>
+  </div>
+</div></section>
+
+<div class="levels" id="levels"><div class="track" aria-hidden="true"></div></div>
+
+<div class="wrap"><div class="stats">
+  <div class="rv"><b data-count="1200" data-suffix="+">0</b><span class="sub">Active learners</span></div>
+  <div class="rv" style="--d:.1s"><b data-count="6">0</b><span class="sub">CEFR levels, A1 to C2</span></div>
+  <div class="rv" style="--d:.2s"><b data-count="34">0</b><span class="sub">Live classes every week</span></div>
+  <div class="rv" style="--d:.3s"><b data-count="92" data-suffix="%">0</b><span class="sub">Learners who level up</span></div>
+</div></div>
+
+<section class="sec" id="features"><div class="wrap">
+  <div class="center rv"><span class="eyebrow">Why Vanguard</span><h2 class="t">Everything you need to improve, in one place</h2><p class="intro">A clear path, real teachers and practice that sticks, without the clutter.</p></div>
+  <div class="feats">
+    <div class="feat rv"><div class="ic"><i class="ti ti-route"></i></div><h3>Structured tracks</h3><p>Step-by-step modules from beginner to advanced, so you always know what's next.</p></div>
+    <div class="feat rv" style="--d:.1s"><div class="ic"><i class="ti ti-video"></i></div><h3>Live classes</h3><p>Join small group sessions with real teachers on Zoom or Google Meet.</p></div>
+    <div class="feat rv" style="--d:.2s"><div class="ic"><i class="ti ti-headphones"></i></div><h3>Interactive practice</h3><p>Listening, quizzes and activities with instant feedback after every answer.</p></div>
+    <div class="feat rv" style="--d:.3s"><div class="ic"><i class="ti ti-chart-arcs"></i></div><h3>Visible progress</h3><p>Track lessons, scores and skills, and unlock new modules as you grow.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="portals" style="padding-top:0"><div class="wrap">
+  <div class="center rv"><span class="eyebrow">Portals</span><h2 class="t">One academy, three simple portals</h2><p class="intro">Everyone signs in to a space designed for exactly what they need to do.</p></div>
+  <div class="portals2">
+    <a class="portal rv" href="/login?role=student"><div class="ic"><i class="ti ti-school"></i></div><h3>Student portal</h3><p class="sub">Learn, practise and track your progress.</p>
+      <ul><li><i class="ti ti-check"></i>Lessons and activities</li><li><i class="ti ti-check"></i>Assessments and scores</li><li><i class="ti ti-check"></i>Join live classes</li></ul><span class="btn">Student sign in <i class="ti ti-arrow-right"></i></span></a>
+    <a class="portal rv" style="--d:.1s" href="/login?role=teacher"><div class="ic"><i class="ti ti-calendar-event"></i></div><h3>Teacher calendar</h3><p class="sub">Plan live lessons for your course.</p>
+      <ul><li><i class="ti ti-check"></i>Weekly lesson calendar</li><li><i class="ti ti-check"></i>Meeting links in one click</li><li><i class="ti ti-check"></i>Assigned-course scheduling</li></ul><span class="btn">Teacher sign in <i class="ti ti-arrow-right"></i></span></a>
+    <a class="portal rv" style="--d:.2s" href="/login?role=admin"><div class="ic"><i class="ti ti-layout-dashboard"></i></div><h3>Administration</h3><p class="sub">Run the academy at a glance.</p>
+      <ul><li><i class="ti ti-check"></i>Courses and tracks</li><li><i class="ti ti-check"></i>Student enrolment</li><li><i class="ti ti-check"></i>Teachers and stats</li></ul><span class="btn">Admin sign in <i class="ti ti-arrow-right"></i></span></a>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="ctaband rv">
+  <div><h2>Ready to start speaking?</h2><p>Begin with Track A today and join your first live class this week.</p></div>
+  <a class="btn amber lg" href="/login?role=student">Start learning <i class="ti ti-arrow-right"></i></a>
+</div></div>
+
+<footer><div class="wrap"><span>© 2026 Vanguard English Academy</span><span>Structured English learning from A1 to C2</span></div></footer>
+
+<script>
+// Sticky nav shadow
+const nav = document.querySelector('.lnav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+// Levels marquee (duplicated for a seamless loop)
+const L = [['A1', 'Beginner'], ['A2', 'Elementary'], ['B1', 'Intermediate'], ['B2', 'Upper-intermediate'], ['C1', 'Advanced'], ['C2', 'Proficiency'], ['', 'Speaking clubs'], ['', 'Grammar & vocabulary'], ['', 'Listening practice']];
+const html = L.map(([b, t]) => `<span>${b ? `<b>${b}</b>` : '<i class="ti ti-sparkles"></i>'}${t}</span>`).join('');
+document.querySelector('.track').innerHTML = html + html;
+// Count-up numbers
+function count(el) {
+  const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString() + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(count);
+}), { threshold: .15 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+addEventListener('load', () => document.body.classList.add('loaded'));
+setTimeout(() => document.body.classList.add('loaded'), 800);
+// Spotlight that follows the cursor on portal cards
+document.querySelectorAll('.portal').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+}));
+</script>
+<div class="toast"></div><script src="/assets/app.js"></script>
+</body></html>

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in · Vanguard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/theme.js"></script><script src="/assets/i18n.js"></script></head>
+<body>
+<div class="auth">
+  <div class="art"><div class="logo"><i>V</i>Vanguard English Academy</div>
+    <h1 id="headline">Speak English with confidence.</h1><p style="opacity:.9">Structured tracks from A1 to C2, live classes with real teachers and progress you can see.</p></div>
+  <div class="form"><div class="auth-tools"><select class="lang" aria-label="Language" onchange="setLang(this.value)"><option value="en" data-short="EN">English</option><option value="es" data-short="ES">Español</option><option value="ar" data-short="AR">العربية</option></select><button class="theme-btn" onclick="toggleTheme()" aria-label="Switch to dark mode"><i class="ti ti-moon"></i></button></div><div>
+    <div class="logo mlogo"><i>V</i>Vanguard English Academy</div><h1 id="title">Welcome back</h1><p class="sub mb" id="desc">Sign in to continue learning.</p>
+    <div class="flex mb" id="tabs"></div>
+    <form id="f">
+      <div class="field"><label>Email</label><input type="email" name="email" required placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><div class="pw"><input type="password" name="password" required minlength="6" autocomplete="current-password"><button type="button" class="eye" aria-label="Show password" onclick="const i=this.previousElementSibling,s=i.type==='password';i.type=s?'text':'password';this.firstElementChild.className='ti ti-'+(s?'eye-off':'eye');this.setAttribute('aria-label',s?'Hide password':'Show password')"><i class="ti ti-eye"></i></button></div></div>
+      <div class="flex between mb"><label class="sub"><input type="checkbox" name="remember"> Remember me for 30 days</label><a class="sub" href="#" onclick="toast('Reset link sent if the account exists');return false">Forgot password?</a></div>
+      <button class="btn" style="width:100%;justify-content:center">Sign in</button>
+      <p class="sub mt" id="err" style="color:var(--bad)"></p>
+    </form>
+    <p class="sub mt" style="font-size:12px">Parent accounts are not available yet.</p>
+  </div></div>
+</div>
+<div class="toast"></div>
+<script src="/assets/app.js"></script>
+<script>
+const role = new URLSearchParams(location.search).get('role') || 'student';
+const copy = { student: ['Welcome back', 'Sign in to continue learning.'], teacher: ['Teacher sign in', 'Manage your live lesson schedule.'], admin: ['Administrator', 'Sign in to the management console.'] };
+$('#title').textContent = copy[role][0]; $('#desc').textContent = copy[role][1];
+$('#tabs').innerHTML = ['student', 'teacher', 'admin'].map(r => `<a href="?role=${r}" class="btn sm ${r === role ? '' : 'g'}">${r[0].toUpperCase() + r.slice(1)}</a>`).join('');
+$('#f').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('#f button'); btn.disabled = true; $('#err').textContent = '';
+  const d = Object.fromEntries(new FormData(e.target)); d.role = role;
+  const u = await api('auth/login', d);
+  btn.disabled = false;
+  if (u.error) return ($('#err').textContent = t(u.error));
+  location.href = '/' + role;
+};
+</script>
+</body></html>

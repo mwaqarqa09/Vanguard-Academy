@@ -1,0 +1,13 @@
+{
+  "name": "vanguard-english-academy",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "db:setup": "node scripts/setup-db.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  },
+  "engines": { "node": ">=18" }
+}
