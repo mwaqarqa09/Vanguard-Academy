@@ -314,13 +314,3 @@ html[dir=rtl] .ev{border-left:0;border-right:3px solid var(--brand)}
 html[dir=rtl] .cal .t{text-align:left}
 html[dir=rtl] th{text-align:right}
 @media(max-width:860px){html[dir=rtl] .side{transform:translateX(100%)}html[dir=rtl] .side.open{transform:none}html[dir=rtl] .main{margin-right:0}}
-/* Demo accounts box on sign-in */
-.demo{border:1px dashed #a7f3d0;background:var(--soft);border-radius:12px;padding:12px}
-.demo b{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--brand-d)}
-.demo .sub{font-size:12px}
-.demo-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.demo-list button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink2);transition:border-color .15s,transform .15s,box-shadow .15s}
-.demo-list button:hover{border-color:var(--brand);transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(5,150,105,.5)}
-.demo-list button.on{border-color:var(--brand);color:var(--brand-d)}
-.demo-list .ti{font-size:18px}
-html[data-theme=dark] .demo{border-color:rgba(16,185,129,.35)}

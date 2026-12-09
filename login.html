@@ -14,9 +14,6 @@
       <button class="btn" style="width:100%;justify-content:center">Sign in</button>
       <p class="sub mt" id="err" style="color:var(--bad)"></p>
     </form>
-    <div class="demo mt"><div class="flex between"><b><i class="ti ti-sparkles"></i> Demo accounts</b><span class="sub">Password: demo123</span></div>
-      <div class="demo-list"><button type="button" data-r="student"><i class="ti ti-school"></i><span>Student</span></button><button type="button" data-r="teacher"><i class="ti ti-calendar-event"></i><span>Teacher</span></button><button type="button" data-r="admin"><i class="ti ti-layout-dashboard"></i><span>Admin</span></button></div></div>
-    <p class="sub mt" style="font-size:12px">Parent accounts are not available yet.</p>
   </div></div>
 </div>
 <div class="toast"></div>
@@ -35,15 +32,5 @@ $('#f').onsubmit = async e => {
   if (u.error) return ($('#err').textContent = t(u.error));
   location.href = '/' + role;
 };
-
-// Demo accounts: one click fills the form for that portal and signs in
-$$('.demo-list button').forEach(b => {
-  b.classList.toggle('on', b.dataset.r === role);
-  b.onclick = () => {
-    if (b.dataset.r !== role) { location.href = '?role=' + b.dataset.r + '&demo=1'; return; }
-    $('[name=email]').value = role + '@demo.com'; $('[name=password]').value = 'demo123'; $('#f').requestSubmit();
-  };
-});
-if (new URLSearchParams(location.search).get('demo')) { $('[name=email]').value = role + '@demo.com'; $('[name=password]').value = 'demo123'; $('#f').requestSubmit(); }
 </script>
 </body></html>
