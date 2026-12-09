@@ -25,7 +25,7 @@ $('#title').textContent = copy[role][0]; $('#desc').textContent = copy[role][1];
 $('#tabs').innerHTML = ['student', 'teacher', 'admin'].map(r => `<a href="?role=${r}" class="btn sm ${r === role ? '' : 'g'}">${r[0].toUpperCase() + r.slice(1)}</a>`).join('');
 $('#f').onsubmit = async e => {
   e.preventDefault();
-  const btn = $('#f button'); btn.disabled = true; $('#err').textContent = '';
+  const btn = $('#f button.btn'); btn.disabled = true; $('#err').textContent = '';
   const d = Object.fromEntries(new FormData(e.target)); d.role = role;
   const u = await api('auth/login', d);
   btn.disabled = false;
